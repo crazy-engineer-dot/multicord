@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultiCord</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h2>MultiCord</h2>
+      <div class="accounts" id="accounts"></div>
+      <button class="btn btn-primary" id="addAccount">Add account</button>
+      <div class="spacer"></div>
+      <button class="btn" id="openSettings">Settings</button>
+    </aside>
+    <div class="content" id="content">
+      <div class="empty">Select an account from the sidebar to open Discord.</div>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal" style="display: none">
+    <div class="modal-content">
+      <h3>Settings</h3>
+      <label>Unpacked extension path</label>
+      <div class="field">
+        <input type="text" id="extPath" placeholder="/path/to/unpacked/extension" />
+        <button class="btn" id="browseExt">Browse\u2026</button>
+      </div>
+      <p class="hint">Equicord / Vencord / Tampermonkey: download and extract yourself, then point here. Extensions are not bundled.</p>
+      <button class="btn btn-primary" id="saveExt">Save</button>
+      <button class="btn" id="closeSettings">Cancel</button>
+    </div>
+  </div>
+
+  <div class="modal" id="addModal" style="display: none">
+    <div class="modal-content">
+      <h3>Add account</h3>
+      <label>Name</label>
+      <input type="text" id="acctName" placeholder="My Discord" />
+      <label class="small">Avatar URL (optional)</label>
+      <input type="text" id="acctAvatar" placeholder="https://..." />
+      <button class="btn btn-primary" id="addAcctCreate">Add</button>
+      <button class="btn" id="closeAdd">Cancel</button>
+    </div>
+  </div>
+
+  <div class="context-menu" id="ctxMenu" style="display: none">
+    <div class="ctx-item" data-action="rename">Rename</div>
+    <div class="ctx-item" data-action="clear">Clear session (logout)</div>
+    <div class="ctx-item" data-action="remove">Remove account</div>
+  </div>
+
+  <div id="toast"></div>
+  <script type="module" src="./renderer.ts"></script>
+</body>
+</html>

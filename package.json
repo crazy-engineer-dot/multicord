@@ -1,0 +1,78 @@
+{
+  "name": "multicord-windows",
+  "productName": "MultiCord",
+  "version": "1.0.0",
+  "description": "Multi-account Discord desktop app (Windows) with per-account session isolation and user-supplied unpacked Chrome extension support.",
+  "main": ".vite/main/main.js",
+  "author": "Kilo",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "cross-env NODE_ENV=production electron .",
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.electron.json --emitDeclarationOnly false",
+    "pack": "electron-builder --dir",
+    "build-win": "electron-builder --win --config.nsis",
+    "build-installer": "electron-builder --win --config.nsis",
+    "build-portable": "electron-builder --win --config.portable",
+    "lint": "eslint src --ext .ts,.tsx,.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "cross-env": "^7.0.3",
+    "electron": "^36.0.0",
+    "electron-builder": "^25.1.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.4.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.multicord.app",
+    "productName": "MultiCord",
+    "directories": {
+      "output": "release",
+      "app": "."
+    },
+    "files": [
+      "src/**/*",
+      ".vite/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false
+    },
+    "portable": {
+      "artifactName": "MultiCord-Portable-${version}-x64.exe"
+    }
+  }
+}
